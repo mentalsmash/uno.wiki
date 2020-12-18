@@ -28,6 +28,19 @@ uno/test/simple_validation.sh
 rm -r test-uvn.localhost test-uvn.localhost-cells
 ```
 
+If you prefer a more complex, but poignant example, take a look at
+[test/local_deploy/experiment_local.sh](https://github.com/mentalsmash/uno/blob/master/test/local_deploy/experiment_local.sh)
+which should enable you to simulate an arbitrary number of networks (composed
+of a router, cell, a "regular host" hosts) interconnected by a *UVN* administered
+by a "cloud deployed" *registry* node.
+
+The test requires Docker on the host system.
+
+```sh
+# Build Docker containers for 5 test networks, define a UVN configuration to
+# link them, then start a tmux session to monitor output and provide input to
+# each one.
+
 ## Create a new UVN configuration
 
 A *UVN* must be associated with a unique domain name, e.g. `test-uvn.localhost`.
