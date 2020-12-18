@@ -215,8 +215,8 @@ to be executed after `cd`'ing to the installed directory.
 ## Deploying the UVN backbone
 
 A *UVN* can be deployed immediately after attaching the required *cells*, by
-starting the root *agent* on the latest version of the *registry*, and an
-*agent* for each *cell*, using the initial bootstrap packages.
+starting the root *agent* on the latest version of the *registry*, and by
+starting *agents* for each *cell*, using their initial bootstrap packages.
 
 The *cell* *agents* will establish two connections with the *registry* using
 the configuration received in the bootstrap package:
@@ -224,16 +224,37 @@ the configuration received in the bootstrap package:
 - A "control" VPN link that will be used exclusively to exchange DDS traffic
   between the *registry* and the *cells*.
 
-- A "fallback routing" VPN link which *agents* can use to route data to remote
+- A "(fallback) routing" VPN link which *agents* can use to route data to remote
   *cells* via the *registry* instead of the *UVN*'s *backbone*.
 
-In both cases, *cell* *agents* will act as VPN clients, connecting to the *registry*'s
-already listening endpoints.
+In both cases, *cell* *agents* will act as VPN clients, connecting to the
+*registry*'s already listening endpoints.
 
-The "control" VPN link is always established over port 63550, and the root *agent* is
-always assigned IP address `10.255.128.1`. *Cell* *agents* receive an IP address in
-subnet `10.255.128.0/22` based on the unique numerical id assign to them during
-registration.
+The "control" VPN link is always established over port 63550, and the root
+*agent* listens for connections on a single WireGuard interface (`uwg-v0`) with
+IP address `10.255.128.1`.
+
+*Cell* *agents* also connect via a single WireGuard interface (`uwg-v0`), and use
+an IP address in subnet `10.255.128.0/22` based on their unique registration id.
+The first *cell* to have been registered will be `10.255.128.2`, the second
+`10.255.128.3`, and so on.
+
+No traffic coming from other IP subnetworks can be routed over the "control" link.
+*Agents* must use their "routing" link to route packets via the *registry* node.
+
+The *registry* creates a WireGuard interface for each *cell* (`uwg-r[1-N]`, when N
+is the total number of cells). Each interface is assigned the highest of the two
+IP addresses in a `/31` subnet, starting from base address 10.255.0.2.
+
+The *registry*'s "routing" interface for the first cell (`uwg-r1`) will have
+address `10.255.0.3` from subnet `10.255.0.2/31`. The cell's local interface
+(`uwg-r0`) will thus use `10.255.0.2`.
+The second cell's "routing" interfaces pair (`uwg-r2` on the *registry*, `uwg-r0` on
+the *cell*) will use subnet `10.255.0.4/31`, the third's `10.255.0.6/31`, and so on.
+
+In the case of "routing" links, the *registry* assigns a random UDP port in the range
+33000-35000 to each *cell* during registration to determine where it will listen for
+incoming "routing" VPN connections.
 
 
 ## Starting the UVN agents
