@@ -214,6 +214,8 @@ to be executed after `cd`'ing to the installed directory.
 
 ## Deploying the UVN backbone
 
+### Bootstrap deployment
+
 A *UVN* can be deployed immediately after attaching the required *cells*, by
 starting the root *agent* on the latest version of the *registry*, and by
 starting *agents* for each *cell*, using their initial bootstrap packages.
@@ -249,13 +251,31 @@ IP addresses in a `/31` subnet, starting from base address 10.255.0.2.
 The *registry*'s "routing" interface for the first cell (`uwg-r1`) will have
 address `10.255.0.3` from subnet `10.255.0.2/31`. The cell's local interface
 (`uwg-r0`) will thus use `10.255.0.2`.
-The second cell's "routing" interfaces pair (`uwg-r2` on the *registry*, `uwg-r0` on
+The second cell's pair of "routing" interfaces (`uwg-r2` on the *registry*, `uwg-r0` on
 the *cell*) will use subnet `10.255.0.4/31`, the third's `10.255.0.6/31`, and so on.
 
-In the case of "routing" links, the *registry* assigns a random UDP port in the range
-33000-35000 to each *cell* during registration to determine where it will listen for
-incoming "routing" VPN connections.
+In the case of "routing" links, the *registry* assigns a random listening UDP port
+to each *cell* at registration time, in the range 33000-35000. You might think this is
+a completely arbitrary and unnecessary choice, and you wouldn't be wrong. The *registry*
+could assign ports sequentially, using a scheme similar to the one used to assign IP
+addresses. While this is true, in the future, **uno** might introduce a handshake
+protocol between *cells* and *registry* to negotiate ports and services required by
+a *cell*. The assignment of a random port (even if only done once at registration)
+can be considered a sort of foreshadowing of that potential future.
 
+When *agents* and *registry* are deployed with this "bootstrap" configuration, the
+*UVN* will not reach a state of "full routing" between all attached networks.
+
+*Agents* will be able to communicate with each other over the *registry*'s "control"
+VPN, and even establish routing paths between attached networks via the *registry*'s
+"routing" links, but they will ignore any contact attempt made by *cells* attached to
+the *UVN* after them (since their are not in their local copy of *registry.yml*).
+
+For all *cells* to start communicating, the *registry* must push an updated
+`registry.yml` to the *cells*, possibly including a new *deployment configuration*
+for them to activate the *UVN*'s backbone.
+
+### Backbone deployment
 
 ## Starting the UVN agents
 
