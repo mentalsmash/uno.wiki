@@ -1,4 +1,4 @@
 # uno user manual
 1. [Installation](https://github.com/mentalsmash/uno/wiki/Installation)
-2. [Hello UVN](https://github.com/mentalsmash/uno/wiki/)
+2. [Hello UVN](https://github.com/mentalsmash/uno/wiki/Hello-UVN)
 3. ...
