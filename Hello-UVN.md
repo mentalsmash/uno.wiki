@@ -141,7 +141,7 @@ you also manually regenerate this signature.
 ## Attach cells to the UVN
 
 In order to attach private networks to the *UVN*, one must first define *cell*
-configurations for each *agents* that will be deployed within each LAN.
+configurations for every *agent* that will be deployed within a LAN.
 
 Each *cell* contains an *agent*, and it must choose a unique name which will
 identify them within the *UVN*. A public domain name or IP address must also be
