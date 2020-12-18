@@ -7,7 +7,7 @@
 This page describes the main steps involved in the configuration and
 deployment of a *UVN*.
 
-For a quick test of this process, run [test/simple_validation.sh](test/simple_validation.sh):
+For a quick test of this process, run [test/simple_validation.sh](https://github.com/mentalsmash/uno/blob/master/test/simple_validation.sh):
 
 ```sh
 # Generate a test UVN and spawn the registry agent
