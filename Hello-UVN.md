@@ -40,6 +40,8 @@ The test requires Docker on the host system.
 # Build Docker containers for 5 test networks, define a UVN configuration to
 # link them, then start a tmux session to monitor output and provide input to
 # each one.
+NETS=4 VERBOSE=y uno/test/local_deploy/experiment_local.sh
+```
 
 ## Create a new UVN configuration
 
