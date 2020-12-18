@@ -106,7 +106,8 @@ Or, using the provided `install.sh` script, install wheel automatically along wi
 
 ```sh
 scp rti-0.0.1-cp37-cp37m-linux_armv7l.whl pi@myrpi:~/
-ssh pi@myrpi sh -c "curl -sSL https://raw.githubusercontent.com/mentalsmash/uno/master/bin/install.sh | sh"
+ssh pi@myrpi
+curl -sSL https://raw.githubusercontent.com/mentalsmash/uno/master/bin/install.sh | sh
 ```
 
 ## Docker
