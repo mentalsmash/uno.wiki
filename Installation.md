@@ -1,4 +1,4 @@
-# uno Installation
+# uno installation
 
 * [Installation steps](#installation-steps)
 * [System Dependencies](#system-dependencies)
