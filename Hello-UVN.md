@@ -7,6 +7,8 @@
   * [Configuration File Validation](#configuration-file-validation)
 * [Attach cells to the UVN](#attach-cells-to-the-uvn)
 * [Deploying the UVN](#deploying-the-uvn)
+  * [Bootstrap deployment](#bootstrap-deployment)
+  * [Backbone deployment](#backbone-deployment)
 * [Starting the UVN agents](#starting-the-uvn-agents)
 
 ## Introduction
@@ -275,6 +277,11 @@ to the *cells* which contain a *deployment configuration* that they will use to
 activate the *UVN*'s backbone.
 
 ### Backbone deployment
+
+A *UVN*'s *deployment configuration* consists of all configuration parameters that
+a *cell* *agent* needs to create its "backbone" VPN links with other *agents*.
+
+
 
 ## Starting the UVN agents
 
