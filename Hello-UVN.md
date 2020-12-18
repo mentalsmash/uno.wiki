@@ -5,7 +5,7 @@
 * [Create a new UVN configuration](#create-a-new-uvn-configuration)
 * [Manipulating the UVN registry](#manipulating-the-uvn-registry)
   * [Configuration File Validation](#configuration-file-validation)
-* [Attach cells to the UVN](#attach-cells-to-the-uvn)
+* [Attaching cells to the UVN](#attaching-cells-to-the-uvn)
 * [Deploying the UVN](#deploying-the-uvn)
   * [Bootstrap deployment](#bootstrap-deployment)
   * [Backbone deployment](#backbone-deployment)
@@ -155,7 +155,7 @@ verified upon loading.
 This means that you will not be able to manually modify the YAML files, unless
 you also manually regenerate this signature.
 
-## Attach cells to the UVN
+## Attaching cells to the UVN
 
 In order to attach private networks to the *UVN*, one must first define *cell*
 configurations for every *agent* that will be deployed within a LAN.
