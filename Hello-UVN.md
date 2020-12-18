@@ -1,10 +1,10 @@
 
 ## Hello UVN
 
-**uno** provides the `uvn` command line tool for configuring a *UVN* and its
+**uno** provides the `uvn` command line tool to configure a *UVN* and its
 *cells*, and for instantiating *agents* to deploy it.
 
-This section describes the main steps involved in the configuration and
+This page describes the main steps involved in the configuration and
 deployment of a *UVN*.
 
 For a quick test of this process, run [test/simple_validation.sh](test/simple_validation.sh):
