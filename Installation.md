@@ -3,7 +3,6 @@
 * [Installation steps](#installation-steps)
 * [System Dependencies](#system-dependencies)
 * [RTI Connext DDS](#rti-connext-dds)
-  * [Raspberry Pi Installation](#raspberry-pi-installation)
 * [Docker](#docker)
 
 ## Installation steps
@@ -23,8 +22,12 @@
 5. Install **uno** and the `uvn` command with `pip`:
 
    ```sh
-   pip install -e uno/
+   pip3 install -e uno/
+   sudo pip3 install -e uno/
    ```
+ 
+   Only **uno**'s agents must be run as root (and that will hopefully change eventually),
+   so you must only install **uno** for root if you plan on running an agent on the host.
 
    You can omit the `-e` option if you don't plan on making changes to the
    source code, and don't need them to be automatically propagated to your
@@ -63,6 +66,52 @@ apt install -y iproute2 \
                dnsutils
 ```
 
+Optionally, you may install Docker to take advantage of uno's support for containerized deployments. Please refer to [Docker's documentation](https://docs.docker.com/engine/install/) on how to install Docker Engine on your system.
+
+### Raspberry Pi Dependencies
+
+On Raspbian, the following system dependencies must also be installed manually:
+
+```sh
+apt install -y libatlas-base-dev \
+               libopenjp2-7 \
+               libtiff5 \
+               libxcb1
+```
+
+WireGuard must also be installed manually, by first adding the Debian apt repository (as root):
+
+```sh
+apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 \
+                --recv-keys 04EE7237B7D453EC 648ACFD622F3D138
+echo 'deb http://deb.debian.org/debian/ unstable main' > /etc/apt/sources.list.d/debian-unstable.list
+printf 'Package: *\nPin: release a=unstable\nPin-Priority: 90\n' > /etc/apt/preferences.d/limit-debian-unstable
+apt-get update 
+apt-get install -y wireguard raspberrypi-kernel-headers
+```
+
+### Python Dependencies
+
+All Python dependencies required by **uno** will be automatically installed by `pip`.
+
+If you prefer to provising them manually, you can run the following command:
+
+```sh
+pip3 install pyyaml \
+             Jinja2 \
+             python-gnupg \
+             termcolor \
+             docker \
+             netifaces \
+             importlib-resources \
+             cherrypy \
+             networkx \
+             matplotlib \
+             python-daemon \
+             lockfile \
+             sh
+```
+
 ## RTI Connext DDS
 
 **uno** relies on RTI Connext DDS 6 to exchange data between *agents*.
@@ -87,7 +136,7 @@ python configure.py x64Linux4gcc7.3.0
 python install .
 ```
 
-### Raspberry Pi Installation
+### RTI Connext DDS for Raspberry Pi
 
 Since `connextdds-py` fails to build natively on Raspberry Pi 3 because of memory
 exhaustion, a docker container provided by [rticonnextdds-docker-crosscompile](https://github.com/asorbini/rticonnextdds-docker-crosscompile)
@@ -102,12 +151,13 @@ ssh pi@myrpi
 pip3 install rti-0.0.1-cp37-cp37m-linux_armv7.whl
 ```
 
-Or, using the provided `install.sh` script, install wheel automatically along with **uno**:
+Or, using the simplified installer script, you can install the
+wheel automatically if found in the current directory:
 
 ```sh
 scp rti-0.0.1-cp37-cp37m-linux_armv7l.whl pi@myrpi:~/
 ssh pi@myrpi
-curl -sSL https://raw.githubusercontent.com/mentalsmash/uno/master/bin/install.sh | sh
+curl -sSL https://uno.mentalsmash.org/install | sh
 ```
 
 ## Docker
