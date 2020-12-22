@@ -9,6 +9,7 @@
 * [Deploying the UVN](#deploying-the-uvn)
   * [Bootstrap deployment](#bootstrap-deployment)
   * [Backbone deployment](#backbone-deployment)
+* [Attaching particles to the UVN](#attaching-particles-to-the-uvn)
 * [Starting the UVN agents](#starting-the-uvn-agents)
 
 ## Introduction
@@ -396,6 +397,10 @@ to each *cell* via DDS.
 Along with the *cell* installers, `uvn` will also generate a human-readable
 "deployment manifest" to summarize the *deployment configuration*, and display
 a graph of the resulting backbone network.
+
+## Attaching particles to the UVN
+
+TODO
 
 ## Starting the UVN agents
 
