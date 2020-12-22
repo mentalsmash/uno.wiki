@@ -49,6 +49,7 @@ The following system dependencies must be available:
 - The `ip` command from iproute2.
 - `dnsmasq` for DNS provisioning.
 - `ping`, `traceroute`, and `dig` for testing the *UVN*.
+- `qrencode` to generate configuration QR codes.
 
 All required dependencies can be installed on Ubuntu with:
 
@@ -63,7 +64,8 @@ apt install -y iproute2 \
                quagga \
                iputils-ping \
                inetutils-traceroute \
-               dnsutils
+               dnsutils \
+               qrencode
 ```
 
 Optionally, you may install Docker to take advantage of uno's support for containerized deployments. Please refer to [Docker's documentation](https://docs.docker.com/engine/install/) on how to install Docker Engine on your system.
