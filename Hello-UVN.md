@@ -180,11 +180,14 @@ This command will define a new *cell* called `cell1` whose address is
 `--address ADDRESS`.
 
 By default, **uno** requires *cells* to enable forwarding to their *agents* of
-UDP ports 63450, 63451, and 63452.
+UDP ports `63450`, `63451`, and `63452`.
 
 These will be used to establish the routing links that make up the *UVN*'s
 *backbone*. Custom values can be specified using option `--peer-ports PORTS`.
 The `PORTS` value must be a valid YAML/JSON array, e.g. `"[ 1, 2, 3 ]"`
+
+Additionally, a *cell* *agent* should also be able to receive connection on port
+`63449`, to enable *particle* connections.
 
 When a *cell* is attached to the *UVN*, a new record will be created inside
 `registry.yml`, and a new "bootstrap" package will be generated for the *cell*.
