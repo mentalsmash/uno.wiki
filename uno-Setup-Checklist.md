@@ -15,8 +15,8 @@ deploying your own *UVN*.
 |[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses.| Subdomain `uvn.example.org` |
 |[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create` has be created, and checked in into a version control system,.| YAML file `uvn.example.org.yml`|
 |[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|A dedicated [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) reachable from `uvn.example.org`|
-|[Generate and deploy UVN to registry](#generate-and-deploy-uvn-to-registry)|All required *UVN* files have been copied to the *registry node*, and the *root agent* is ready to run.|A directory `uvn.example.org/` with all required files on host `uvn.example.org`|
-|[Start the root agent](#start-the-root-agent)|A *root agent* process running on the *registry node*|An instance of `uvn agent` spawned inside directory `uvn.example.org/` on host `uvn.example.org` using helper function `uvnd_start`|
+|[Generate and deploy the UVN](#generate-and-deploy-the-uvn)|All required files have been copied to the *registry node*, and the *root agent* is ready to run.|A directory `uvn.example.org/` with all required files on host `uvn.example.org`|
+|[Start the root agent](#start-the-root-agent)|A *root agent* process running on the *registry node*|An process running `uvn agent` inside directory `uvn.example.org/` on host `uvn.example.org`|
 
 ### Register a DNS domain name for your organization
 
@@ -112,6 +112,9 @@ nameserver:
       address: 192.168.3.15
 ```
 
+- See [Cell Configuration](#cell-configuration), and [Particle Configuration](#particle-configuration) for more information on *cells*, *particles*, and
+*nameserver* entries.
+
 ### Configure your registry node
 
 - Every *UVN* must have a *registry node* to host the *root agent*.
@@ -124,7 +127,7 @@ nameserver:
 - See [Agent Host Configuration](#agent-host-configuration) for a checklist
   that applies to all hosts running an *agent*.
 
-### Generate and deploy UVN to registry
+### Generate and deploy the UVN
 
 - Assuming you have YAML file `uvn.example.org.yml`, containing the
   configuration for *UVN* `uvn.example.org`, you should store all of the *UVN*
@@ -143,8 +146,7 @@ nameserver:
   rsync -rav --exclude="S.gpg-agent" uvn.example.org uvn.example.org:~/
   ```
 
-- The directory will containg *secret* files for the *UVN* and for every *cell*
-  attached to it. **It is critical that access to the remote copy of the directory is protected at all time, or the security of the UVN will be compromised.**
+- **The *UVN* directory contains secret files. It is critical that access to the remote copy of the directory is protected at all time, or the security of the *UVN*, and all of its *cells*, will be compromised.**
 
 - The need for hosting these files on the *registry node* will be removed from
   future versions of **uno**.
@@ -153,16 +155,54 @@ nameserver:
 
 - Like all *agents*, the *root agent* must be run as root.
 
-- If you installed the shell environment helpers, use `uvnd_start` to spawn
-  the process in a `screen` session caleld `"uvnd"`.
+- If you installed the shell helpers, use `uvnd_start` to spawn
+  the process in a `screen` session called `"uvnd"`, otherwise, `cd` to the
+  *UVN* directory, and start the *agent*:
+
+  ```sh
+  (cd uvn.example.org/ && sudo uvn agent)
+  ```
+
+- The embedded DNS server is not required for the *root agent*.
+
+  - Since the *registry node* might be deployed within a third-party cloud hosting
+    environment, you might want to avoid starting the *agent*'s embedded DNS server,
+    to avoid overwriting the *registry node*'s `/etc/resolv.conf`, and possibly
+    losing some functionality offered by your hosting provider.
 
 - The *root agent* must be available to bootstrap every *cell agent* into the
-  *UVN*. The *root agent* instructs each *cell agent* on which networks it
-  should enable for routing on its VPN links.
+  *UVN*.
+  - The *root agent* instructs each *cell agent* on which networks it
+    should enable for routing on its VPN links.
 
 ## Cell Configuration
 
+### Allocate a subdomain to your cell
+
+### Configure your cell using a YAML file
+
+### Configure your cell node
+
+### Generate and deploy the cell
+
+### Configure the cell's LANs
+
+### Start the cell agent
 
 ## Particle Configuration
 
+### Use particle package to connect to the UVN
+
+### Import particle configuration using a QR code
+
 ## Agent Host Configuration
+
+### Select the target environment
+
+### Designate a user to run uno
+
+### Install uno and its dependencies
+
+### Install uno's shell helpers
+
+### Configure host for dynamic DNS
