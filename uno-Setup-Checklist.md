@@ -15,7 +15,8 @@ deploying your own *UVN*.
 |[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses.| Subdomain `uvn.example.org` |
 |[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create` has be created, and checked in into a version control system,.| YAML file `uvn.example.org.yml`|
 |[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|A dedicated [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) reachable from `uvn.example.org`|
-|[Generate and deploy UVN to registry](#generate-and-deploy-uvn-to-registry)|All required *UVN* files have been copied to the *registry node*, and the *root agent* is ready to run.|A directory `uvn.example.org/` with all required files on host *uvn.example.org*|
+|[Generate and deploy UVN to registry](#generate-and-deploy-uvn-to-registry)|All required *UVN* files have been copied to the *registry node*, and the *root agent* is ready to run.|A directory `uvn.example.org/` with all required files on host `uvn.example.org`|
+|[Start the root agent](#start-the-root-agent)|A *root agent* process running on the *registry node*|An instance of `uvn agent` spawned inside directory `uvn.example.org/` on host `uvn.example.org` using helper function `uvnd_start`|
 
 ### Register a DNS domain name for your organization
 
@@ -118,13 +119,10 @@ nameserver:
 - The following UDP ports must be forwarded to the *registry node*:
   - `63550` (registry vpn port)
   - `33000`-`35000` (router ports)
+- The *registry node* must be reachable by all *cell agents* at any time, and
+  it is thus best suited for a "deployment in the cloud".
 - See [Agent Host Configuration](#agent-host-configuration) for a checklist
   that applies to all hosts running an *agent*.
-- The *registry node* must be reachable by all *cell agents* at any time, and
-  it is thus best suited for deployment in the "cloud".
-- The *registry node* must be available to bootstrap a *cell agent* into the
-  *UVN*, since every *cell agent* waits for the *root agent* to signal which
-  networks to enable for routing on its various links.
 
 ### Generate and deploy UVN to registry
 
@@ -151,7 +149,19 @@ nameserver:
 - The need for hosting these files on the *registry node* will be removed from
   future versions of **uno**.
 
+### Start the root agent
+
+- Like all *agents*, the *root agent* must be run as root.
+
+- If you installed the shell environment helpers, use `uvnd_start` to spawn
+  the process in a `screen` session caleld `"uvnd"`.
+
+- The *root agent* must be available to bootstrap every *cell agent* into the
+  *UVN*. The *root agent* instructs each *cell agent* on which networks it
+  should enable for routing on its VPN links.
+
 ## Cell Configuration
+
 
 ## Particle Configuration
 
