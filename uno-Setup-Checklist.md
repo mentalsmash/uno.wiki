@@ -5,14 +5,16 @@ deploying your own *UVN*.
 - [UVN Configuration](#uvn-configuration)
 - [Cell Configuration](#cell-configuration)
 - [Particle Configuration](#particle-configuration)
+- [Agent Host Configuration](#agent-host-configuration)
 
 ## UVN Configuration
 
 | Task | Outcome | Example Outcome |
 |------|---------|---------|
 |[Register a DNS domain name for your organization](#register-a-dns-domain-name-for-your-organization)| A valid DNS domain name under your control| `example.org` |
-|[Allocate a subdomain for your UVN](#allocate-a-subdomain-for-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses| `uvn.example.org` |
+|[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses| `uvn.example.org` |
 |[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create`| `uvn.example.org.yml`|
+|[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|An VPS deployed in the cloud.|
 
 ### Register a DNS domain name for your organization
 
@@ -26,11 +28,11 @@ entries for your domain).
   - [Godaddy](https://www.godaddy.com)
   - [Google Domains](https://domains.google/)
 
-### Allocate a subdomain for your UVN
+### Allocate a subdomain to your UVN
 
-- The subdomain will be used by **uno** as a unique identifier for the *UVN*.
-- The subdomain will also be used by *cell agents* as the address to reach the
-  *root agent*.
+- The subdomain will be used by **uno** as the *UVN*'s *registry address*, a
+  unique identifier for the *UVN*, and the address used by *cell agents* to
+  contact the *root agent*.
 - The subdomain should be fully delegated to the DNS servers in the *UVN*
   (i.e. you shouldn't have any children of this domain served by your
    organization's DNS servers).
@@ -40,13 +42,15 @@ entries for your domain).
 ### Create a new YAML configuration for your UVN
 
 - Take advantage of **uno**'s support for YAML input whenever you can.
-  - YAML files are far easier to read than scripts (and a lot less error prone).
-  - They can can be versioned controlled, and passed directly to `uvn` commands.
-- For example, You can create a new *UVN* by passing a YAML file to `uvn create -f <file>`.
+  - YAML files are far easier to read than scripts, and a lot less error prone.
+  - They are simple text files, and they can can be version-controlled.
+  - Most `uvn` commands accept YAML files/data as input.
+- For example, You can create a new *UVN* by passing a YAML file describing the
+  *UVN* to `uvn create -f <file>`.
 - The file specifies global parameters for the *UVN*, but it can also include
   configurations for *cells*, *particles*, and *nameserver* entries.
 - The file allows the whole *UVN* to be configured by a single call to `uvn create`,
-  instead of requiring multiple calls to `uvn attach`, and `uvn ns`.
+  instead of requiring multiple calls to `uvn attach` and `uvn ns`.
 - E.g.:
 
 ```yaml
@@ -106,9 +110,20 @@ nameserver:
       address: 192.168.3.15
 ```
 
+### Configure your registry node
+
+- Every *UVN* must have a *registry node* to host the *root agent*.
+- The *registry node* must be reachable via the *UVN*'s *registry address*.
+- The following UDP ports must be forwarded to the *registry node*:
+  - `63550` (registry vpn port)
+  - `33000`-`35000` (router ports)
+- See [Agent Host Configuration](#agent-host-configuration) for a checklist
+  that applies to all hosts running an *agent*.
+
 ### Point registry address to registry node.
 
 ## Cell Configuration
 
 ## Particle Configuration
 
+## Agent Host Configuration
