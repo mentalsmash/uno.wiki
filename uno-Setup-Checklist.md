@@ -2,6 +2,10 @@
 Use the checklists in this page to help you in the process of setting up, and
 deploying your own *UVN*.
 
+- [UVN Configuration](#uvn-configuration)
+- [Cell Configuration](#cell-configuration)
+- [Particle Configuration](#particle-configuration)
+
 ## UVN Configuration
 
 | Task | Outcome | Example Outcome |
@@ -103,3 +107,8 @@ nameserver:
 ```
 
 ### Point registry address to registry node.
+
+## Cell Configuration
+
+## Particle Configuration
+
