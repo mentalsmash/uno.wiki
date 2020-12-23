@@ -400,7 +400,57 @@ a graph of the resulting backbone network.
 
 ## Attaching particles to the UVN
 
-TODO
+In addition to *cells* and the hosts in their attached LANs, a *UVN* also includes
+another type of nodes, called *particles*.
+
+These are nodes external to any of the LANs, which connect to the *UVN* via a
+single WireGuard link with one of the *cells*, over which the node routes
+all of its traffics.
+
+A smartphone connecting to the *UVN* from a mobile network is an example of a
+*particle*.
+
+A *particle* is created with the `uvn attach particle` command, by specifying a
+name for the particle, and an optional email contact, e.g.:
+
+```sh
+(cd test-uvn.localhost && uvn a p my-mobile)
+```
+
+The root *agent* disseminates information about registered *particles* to every
+*cell* so that they may enable their *particle ports*, and it creates multiple
+configuration packages, one for every *particle*.
+
+These configuration packages should be copied securely to each *particle* node.
+Each package contains multiple WireGuard configurations, which allow
+a specific *particle* to connect to the *particle port* of one of the available
+*cells*.
+
+A *particle port* is a WireGuard interface created by a *cell* *agent* which
+allows any registered *particle* to connect.
+
+The *cell* *agent* has always address `10.254.0.1/16` on this interface, while
+*particles* have a "stable" address, independent of the *cell* to which they are connected.
+
+Each *particle*'s address is derived by adding the *particle*'s unique
+registration id (a numerical id assigned at registration) to the *cell*
+*agent*'s address. For example, the first *particle* registered on the *UVN*
+will always have `10.254.0.2/16`, the second one `10.254.0.3/16`, and so on.
+
+Contrary to all IP subnets contained in the *UVN*, the `10.254.0.0/16` subnet
+cannot be accessed directly by other hosts in the *UVN*. This means that
+a *particle* can access any host within the *UNV*, but other hosts will not
+be able to access the *particle* over its *particle port* address.
+
+A *particle* might be able to access other *particles* connected to the same *cell*.
+
+A *particle* should only enable one *particle port* connection at a time, since
+every WireGuard connection will install the "catch all" route `0.0.0.0/0` to
+redirect all traffic over the VPN link.
+
+The configuration will also set the *cell* *agent* as the default DNS server.
+This allows *particles* to access **uno**'s nameserver functionalities, but
+it also requires that the *cell agent* be spawned with the nameserver enabled.
 
 ## Starting the UVN agents
 

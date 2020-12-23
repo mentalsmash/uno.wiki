@@ -65,7 +65,9 @@ apt install -y iproute2 \
                iputils-ping \
                inetutils-traceroute \
                dnsutils \
-               qrencode
+               qrencode \
+               tmux \
+               screen
 ```
 
 Optionally, you may install Docker to take advantage of uno's support for containerized deployments. Please refer to [Docker's documentation](https://docs.docker.com/engine/install/) on how to install Docker Engine on your system.
