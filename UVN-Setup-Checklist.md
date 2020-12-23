@@ -4,11 +4,11 @@ deploying your own *UVN*.
 
 ## UVN Configuration
 
-| Done | Task | Outcome |
-|------|------|-----------------|
-|[ ]|[Register a DNS domain name for your organization](#register-a-dns-domain-name-for-your-organization)| A valid DNS domain name under your control, e.g. *example.org*|
-|[ ]|[Allocate a subdomain for your UVN](#allocate-a-subdomain-for-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses, e.g. *uvn.example.org*|
-|[ ]|[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create`, e.g. *uvn.example.org.yml`|
+| Task | Outcome |
+|------|-----------------|
+|[Register a DNS domain name for your organization](#register-a-dns-domain-name-for-your-organization)| A valid DNS domain name under your control, e.g. *example.org*|
+|[Allocate a subdomain for your UVN](#allocate-a-subdomain-for-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses, e.g. *uvn.example.org*|
+|[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create`, e.g. *uvn.example.org.yml`|
 
 ### Register a DNS domain name for your organization
 
