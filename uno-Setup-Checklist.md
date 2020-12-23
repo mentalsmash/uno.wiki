@@ -15,6 +15,7 @@ deploying your own *UVN*.
 |[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses.| Subdomain `uvn.example.org` |
 |[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create` has be created, and checked in into a version control system,.| YAML file `uvn.example.org.yml`|
 |[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|A dedicated [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) reachable from `uvn.example.org`|
+|[Generate and deploy UVN to registry](#generate-and-deploy-uvn-to-registry)|All required *UVN* files have been copied to the *registry node*, and the *root agent* is ready to run.|A directory `uvn.example.org/` with all required files on host *uvn.example.org*|
 
 ### Register a DNS domain name for your organization
 
@@ -119,8 +120,36 @@ nameserver:
   - `33000`-`35000` (router ports)
 - See [Agent Host Configuration](#agent-host-configuration) for a checklist
   that applies to all hosts running an *agent*.
+- The *registry node* must be reachable by all *cell agents* at any time, and
+  it is thus best suited for deployment in the "cloud".
+- The *registry node* must be available to bootstrap a *cell agent* into the
+  *UVN*, since every *cell agent* waits for the *root agent* to signal which
+  networks to enable for routing on its various links.
 
-### Point registry address to registry node.
+### Generate and deploy UVN to registry
+
+- Assuming you have YAML file `uvn.example.org.yml`, containing the
+  configuration for *UVN* `uvn.example.org`, you should store all of the *UVN*
+  configuration files in a directory named `uvn.example.org/`, which you
+  can create with:
+
+  ```sh
+  uvn create -f uvn.example.org.yml uvn.example.org
+  ```
+
+- Assuming you have `ssh` access to the *registry node*, you can copy the
+  generated *UVN* directory with `rsync`
+  (making sure to exclude some uncopiable file that might exist inside it):
+
+  ```sh
+  rsync -rav --exclude="S.gpg-agent" uvn.example.org uvn.example.org:~/
+  ```
+
+- The directory will containg *secret* files for the *UVN* and for every *cell*
+  attached to it. **It is critical that access to the remote copy of the directory is protected at all time, or the security of the UVN will be compromised.**
+
+- The need for hosting these files on the *registry node* will be removed from
+  future versions of **uno**.
 
 ## Cell Configuration
 
