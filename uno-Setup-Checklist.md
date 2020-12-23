@@ -155,7 +155,7 @@ nameserver:
 
 - Like all *agents*, the *root agent* must be run as root.
 
-- If you [installed the shell helpers](#install-uno-s-shell-helpers), use `uvnd_start` to spawn
+- If you [installed the shell helpers](#install-unos-shell-helpers), use `uvnd_start` to spawn
   the process in a `screen` session called `"uvnd"`, otherwise, `cd` to the
   *UVN* directory, and start the *agent*:
 
