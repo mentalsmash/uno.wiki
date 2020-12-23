@@ -11,10 +11,10 @@ deploying your own *UVN*.
 
 | Task | Outcome | Example Outcome |
 |------|---------|---------|
-|[Register a DNS domain name for your organization](#register-a-dns-domain-name-for-your-organization)| A valid DNS domain name under your control| `example.org` |
-|[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses| `uvn.example.org` |
-|[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create`| `uvn.example.org.yml`|
-|[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|An VPS deployed in the cloud.|
+|[Register a DNS domain name for your organization](#register-a-dns-domain-name-for-your-organization)| A valid DNS domain name is now under your control.| Domain name `example.org` |
+|[Allocate a subdomain to your UVN](#allocate-a-subdomain-to-your-uvn)| A subdomain of your organization is dedicated exclusively to UVN addresses.| Subdomain `uvn.example.org` |
+|[Create a new YAML configuration for your UVN](#create-a-new-yaml-configuration-for-your-uvn)|A YAML file contaning your *UVN*'s configuration that can be passed to `uvn create` has be created, and checked in into a version control system,.| YAML file `uvn.example.org.yml`|
+|[Configure your registry node](#configure-your-registry-node)|A host has been configured to run the *root agent*, including pointing the *UVN*'s *registry address* to it, and forwarding it the required UDP ports.|A dedicated [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) reachable from `uvn.example.org`|
 
 ### Register a DNS domain name for your organization
 
