@@ -177,6 +177,16 @@ nameserver:
 
 ## Cell Configuration
 
+|Task|Outcome|Example Outcome|
+|----|-------|---------------|
+|[Allocate a subdomain to your cell](#allocate-a-subdomain-to-your-cell)| | |
+|[Configure your cell using a YAML file](#configure-your-cell-using-a-yaml-file)| | |
+|[Configure your cell node](#configure-your-cell-node)| | |
+|[Generate and deploy the cell](#generate-and-deploy-the-cell)| | |
+|[Pick a free IP subnetwork for every attached LAN](#pick-a-free-ip-subnetwork-for-every-attached-lan)| | |
+|[Configure addresses and routing in attached LANs](#configure-addresses-and-routing-in-attached-lans)| | |
+|[Start the cell agent](#start-the-cell-agent)| | |
+
 ### Allocate a subdomain to your cell
 
 ### Configure your cell using a YAML file
@@ -185,7 +195,9 @@ nameserver:
 
 ### Generate and deploy the cell
 
-### Configure the cell's LANs
+### Pick a free IP subnetwork for every attached LAN
+
+### Configure addresses and routing in attached LANs
 
 ### Start the cell agent
 
