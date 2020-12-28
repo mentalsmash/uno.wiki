@@ -134,7 +134,7 @@ pip install -U wheel \
                setuptools \
                cmake \
                patchelf-wrapper
-git clone https://github.com/rticommunity/connextdds-py
+git clone --recurse-submodules https://github.com/rticommunity/connextdds-py
 cd connextdds-py
 python configure.py x64Linux4gcc7.3.0
 python install .
